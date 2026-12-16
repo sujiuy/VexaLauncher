@@ -1,0 +1,8 @@
+namespace VexaLauncher
+{
+    [default_interface]
+    runtimeclass EdgeDrawerWindow : Microsoft.UI.Xaml.Window
+    {
+        EdgeDrawerWindow();
+    }
+}

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <ProjectGuid>{8B4E6E2A-4F31-4C9A-9D5E-1A2B3C4D5E6F}</ProjectGuid>
+    <ProjectName>VexaLauncher</ProjectName>
+    <RootNamespace>VexaLauncher</RootNamespace>
+    <DefaultLanguage>zh-CN</DefaultLanguage>
+    <MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
+    <AppContainerApplication>false</AppContainerApplication>
+    <AppxPackage>false</AppxPackage>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.19041.0</WindowsTargetPlatformMinVersion>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <WindowsAppSdkBootstrapInitialize>false</WindowsAppSdkBootstrapInitialize>
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <ResolveNuGetPackages>false</ResolveNuGetPackages>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset Condition="'$(VisualStudioVersion)' == '18.0'">v145</PlatformToolset>
+    <PlatformToolset Condition="'$(PlatformToolset)' == ''">v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <DesktopCompatible>true</DesktopCompatible>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <_RepoRoot Condition="'$(SolutionDir)' != '' and '$(SolutionDir)' != '*Undefined*'">$(SolutionDir)</_RepoRoot>
+    <_RepoRoot Condition="'$(_RepoRoot)' == ''">$(ProjectDir)..\</_RepoRoot>
+    <OutDir>$(_RepoRoot)build\$(Platform)\$(Configuration)\$(ProjectName)\</OutDir>
+    <IntDir>$(_RepoRoot)build\obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 /bigobj %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;WINRT_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>gdiplus.lib;dwmapi.lib;comctl32.lib;shell32.lib;ole32.lib;uuid.lib;advapi32.lib;shlwapi.lib;user32.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.7.251014001" />
+    <PackageReference Include="Microsoft.Windows.CppWinRT" Version="2.0.250303.1" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.3916" />
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+    <ResourceCompile Include="VexaLauncher.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <Page Include="MainWindow.xaml" />
+    <Page Include="EdgeDrawerWindow.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="MainWindow.idl"><DependentUpon>MainWindow.xaml</DependentUpon></Midl>
+    <Midl Include="EdgeDrawerWindow.idl"><DependentUpon>EdgeDrawerWindow.xaml</DependentUpon></Midl>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="App.xaml.h"><DependentUpon>App.xaml</DependentUpon></ClInclude>
+    <ClInclude Include="MainWindow.xaml.h"><DependentUpon>MainWindow.xaml</DependentUpon></ClInclude>
+    <ClInclude Include="EdgeDrawerWindow.xaml.h"><DependentUpon>EdgeDrawerWindow.xaml</DependentUpon></ClInclude>
+    <ClInclude Include="Models\LauncherModels.h" />
+    <ClInclude Include="Helpers\Win32Utils.h" />
+    <ClInclude Include="Services\StorageService.h" />
+    <ClInclude Include="Services\IconService.h" />
+    <ClInclude Include="Services\AppScannerService.h" />
+    <ClInclude Include="Services\WindowMessageHook.h" />
+    <ClInclude Include="Services\HotkeyService.h" />
+    <ClInclude Include="Services\TrayIconService.h" />
+    <ClInclude Include="Services\StartupService.h" />
+    <ClInclude Include="Dock\LiquidGlassBackdropLayer.h" />
+    <ClInclude Include="Dock\MacDockRenderer.h" />
+    <ClInclude Include="Dock\MacDockController.h" />
+    <ClInclude Include="UI\UiHelpers.h" />
+    <ClInclude Include="UI\Dialogs.h" />
+    <ClInclude Include="UI\SettingsPanelBuilder.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp"><PrecompiledHeader>Create</PrecompiledHeader></ClCompile>
+    <ClCompile Include="App.xaml.cpp"><DependentUpon>App.xaml</DependentUpon></ClCompile>
+    <ClCompile Include="MainWindow.xaml.cpp"><DependentUpon>MainWindow.xaml</DependentUpon></ClCompile>
+    <ClCompile Include="EdgeDrawerWindow.xaml.cpp"><DependentUpon>EdgeDrawerWindow.xaml</DependentUpon></ClCompile>
+    <ClCompile Include="Helpers\Win32Utils.cpp" />
+    <ClCompile Include="Services\StorageService.cpp" />
+    <ClCompile Include="Services\IconService.cpp" />
+    <ClCompile Include="Services\AppScannerService.cpp" />
+    <ClCompile Include="Services\WindowMessageHook.cpp" />
+    <ClCompile Include="Services\HotkeyService.cpp" />
+    <ClCompile Include="Services\TrayIconService.cpp" />
+    <ClCompile Include="Services\StartupService.cpp" />
+    <ClCompile Include="Dock\LiquidGlassBackdropLayer.cpp" />
+    <ClCompile Include="Dock\MacDockRenderer.cpp" />
+    <ClCompile Include="Dock\MacDockController.cpp" />
+    <ClCompile Include="UI\UiHelpers.cpp" />
+    <ClCompile Include="UI\Dialogs.cpp" />
+    <ClCompile Include="UI\SettingsPanelBuilder.cpp" />
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

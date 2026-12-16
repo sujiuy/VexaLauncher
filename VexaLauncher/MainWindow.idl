@@ -1,0 +1,9 @@
+namespace VexaLauncher
+{
+    [default_interface]
+    runtimeclass MainWindow : Microsoft.UI.Xaml.Window
+    {
+        MainWindow();
+        MainWindow(Boolean launchedFromBoot);
+    }
+}

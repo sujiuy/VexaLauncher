@@ -1,0 +1,22 @@
+# Visual Studio / MSBuild / NuGet machine-specific artifacts
+.vs/
+build/
+bin/
+release/
+obj/
+x64/
+x86/
+ARM64/
+Debug/
+Release/
+Generated Files/
+packages/
+*.user
+*.suo
+*.db
+*.opendb
+*.VC.db
+*.pdb
+*.ilk
+*.log
+*.zip
